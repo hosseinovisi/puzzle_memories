@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>🧩 پازل خاطرات حرفه‌ای</title>
+
+<link rel="icon" href="IMG_20260602_155427_019.jpg">
+
+<style>
+  
+  *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:tahoma,sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+background:
+linear-gradient(
+135deg,
+#0f0c29,
+#302b63,
+#24243e
+);
+
+color:white;
+
+overflow-x:hidden;
+
+transition:.4s;
+}
+
+.hidden{
+display:none !important;
+}
+
+.screen{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+.container{
+
+width:100%;
+
+max-width:1000px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:
+blur(12px);
+
+padding:25px;
+
+border-radius:30px;
+
+box-shadow:
+0 0 30px
+rgba(0,0,0,.4);
+
+}
+
+.gameTitle{
+
+font-size:3rem;
+
+text-align:center;
+
+color:#ffd700;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+opacity:.8;
+
+margin-bottom:30px;
+
+}
+
+.menu{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+max-width:400px;
+
+margin:auto;
+
+}
+
+.mainBtn{
+
+border:none;
+
+padding:16px;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:bold;
+
+transition:.25s;
+
+}
+
+.mainBtn:hover{
+
+transform:scale(1.04);
+
+}
+
+.startBtn{
+
+background:#22c55e;
+color:white;
+
+}
+
+.settingsBtn{
+
+background:#3b82f6;
+color:white;
+
+}
+
+.recordsBtn{
+
+background:#f59e0b;
+color:white;
+
+}
+
+.historyBtn{
+
+background:#8b5cf6;
+color:white;
+
+}
+
+.saveBtn{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:#22c55e;
+
+color:white;
+
+}
+
+.backBtn{
+
+position:fixed;
+
+top:15px;
+
+left:15px;
+
+width:50px;
+
+height:50px;
+
+border:none;
+
+border-radius:50%;
+
+font-size:20px;
+
+cursor:pointer;
+
+z-index:999;
+
+}
+
+.cardBox{
+
+background:
+rgba(255,255,255,.06);
+
+padding:20px;
+
+border-radius:20px;
+
+margin-bottom:20px;
+
+}
+
+.cardBox h3{
+
+margin-bottom:15px;
+
+color:#ffd700;
+
+}
+
+.themeGrid{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:10px;
+
+}
+
+.themeGrid button{
+
+padding:12px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+.statsBar{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:12px;
+
+margin-bottom:20px;
+
+}
+
+.stat{
+
+background:
+rgba(255,255,255,.08);
+
+padding:12px 20px;
+
+border-radius:15px;
+
+font-size:18px;
+
+min-width:100px;
+
+text-align:center;
+
+}
+
+#readyArea{
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+#countdown{
+
+font-size:80px;
+
+font-weight:bold;
+
+color:#ffd700;
+
+height:90px;
+
+margin-top:10px;
+
+}
+
+#gameBoard{
+
+display:grid;
+
+grid-template-columns:
+repeat(4,1fr);
+
+gap:10px;
+
+margin-top:20px;
+
+}
+
+.gameCard{
+
+aspect-ratio:1/1;
+
+background:#1f2937;
+
+border-radius:18px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:32px;
+
+cursor:pointer;
+
+transition:.25s;
+
+user-select:none;
+
+}
+
+.gameCard:hover{
+
+transform:scale(1.05);
+
+}
+
+.gameButtons{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+margin-top:20px;
+
+flex-wrap:wrap;
+
+}
+
+.resultBox{
+
+background:
+rgba(255,255,255,.08);
+
+padding:20px;
+
+border-radius:20px;
+
+margin:20px 0;
+
+}
+
+.resultBox p{
+
+margin:10px 0;
+
+font-size:18px;
+
+}
+
+.recordCard{
+
+background:
+rgba(255,255,255,.08);
+
+padding:15px;
+
+border-radius:15px;
+
+margin-bottom:15px;
+
+}
+
+.correctAnimation{
+
+animation:
+correctFlash .4s;
+}
+
+@keyframes correctFlash{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.1);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.wrongAnimation{
+
+animation:
+wrongShake .3s;
+}
+
+@keyframes wrongShake{
+
+0%{
+transform:translateX(0);
+}
+
+25%{
+transform:translateX(8px);
+}
+
+50%{
+transform:translateX(-8px);
+}
+
+75%{
+transform:translateX(8px);
+}
+
+100%{
+transform:translateX(0);
+}
+
+}
+
+@media(max-width:700px){
+
+.gameTitle{
+
+font-size:2rem;
+
+}
+
+.gameCard{
+
+font-size:24px;
+
+}
+
+.stat{
+
+font-size:15px;
+
+min-width:80px;
+
+}
+
+#countdown{
+
+font-size:60px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- صفحه اصلی -->
+
+<section
+id="homeScreen"
+class="screen">
+
+<div class="container">
+
+<h1 class="gameTitle">
+
+🧩 پازل خاطرات
+
+</h1>
+
+<p class="subtitle">
+
+حافظه خودت رو به چالش بکش
+
+</p>
+
+<div class="menu">
+
+<button
+class="mainBtn startBtn"
+onclick="openGame()">
+
+🎮 شروع بازی
+
+</button>
+
+<button
+class="mainBtn settingsBtn"
+onclick="openSettings()">
+
+⚙️ تنظیمات
+
+</button>
+
+<button
+class="mainBtn recordsBtn"
+onclick="openRecords()">
+
+🏆 رکوردها
+
+</button>
+
+<button
+class="mainBtn historyBtn"
+onclick="openHistory()">
+
+📜 تاریخچه
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- تنظیمات -->
+
+<section
+id="settingsScreen"
+class="screen hidden">
+
+<button
+class="backBtn"
+onclick="goHome()">
+
+⬅
+
+</button>
+
+<div class="container">
+
+<h2>
+
+⚙️ تنظیمات
+
+</h2>
+
+<div class="cardBox">
+
+<h3>
+
+درجه سختی
+
+</h3>
+
+<label>
+
+<input
+type="radio"
+name="difficulty"
+value="easy"
+checked>
+
+آسان (4×4)
+
+</label>
+
+<br><br>
+
+<label>
+
+<input
+type="radio"
+name="difficulty"
+value="medium">
+
+متوسط (4×5)
+
+</label>
+
+<br><br>
+
+<label>
+
+<input
+type="radio"
+name="difficulty"
+value="hard">
+
+سخت (4×6)
+
+</label>
+
+<br><br>
+
+<label>
+
+<input
+type="radio"
+name="difficulty"
+value="extreme">
+
+خیلی سخت (4×8)
+
+</label>
+
+</div>
+
+<div class="cardBox">
+
+<h3>
+
+🎨 انتخاب تم
+
+</h3>
+
+<div class="themeGrid">
+
+<button onclick="changeTheme(1)">
+کهکشانی
+</button>
+
+<button onclick="changeTheme(2)">
+طبیعت
+</button>
+
+<button onclick="changeTheme(3)">
+اقیانوس
+</button>
+
+<button onclick="changeTheme(4)">
+آتش
+</button>
+
+<button onclick="changeTheme(5)">
+تاریک
+</button>
+
+<button onclick="changeTheme(6)">
+روشن
+</button>
+
+</div>
+
+</div>
+
+<div class="cardBox">
+
+<label>
+
+<input
+type="checkbox"
+id="soundToggle"
+checked>
+
+🔊 صدا فعال باشد
+
+</label>
+
+</div>
+
+<button
+class="saveBtn"
+onclick="saveSettings()">
+
+💾 ذخیره تنظیمات
+
+</button>
+
+</div>
+
+</section>
+
+<!-- صفحه بازی -->
+
+<section
+id="gameScreen"
+class="screen hidden">
+
+<button
+class="backBtn"
+onclick="goHome()">
+
+⬅
+
+</button>
+
+<div class="container">
+
+<div class="statsBar">
+
+<div class="stat">
+
+⏱
+
+<span id="timer">
+
+00:00
+
+</span>
+
+</div>
+
+<div class="stat">
+
+🎯
+
+<span id="corrects">
+
+0
+
+</span>
+
+</div>
+
+<div class="stat">
+
+❌
+
+<span id="wrongs">
+
+0
+
+</span>
+
+</div>
+
+<div class="stat">
+
+🔄
+
+<span id="attempts">
+
+0
+
+</span>
+
+</div>
+
+</div>
+
+<div
+id="readyArea">
+
+<button
+id="readyBtn"
+class="mainBtn startBtn">
+
+✅ آماده‌ام
+
+</button>
+
+<div
+id="countdown">
+
+</div>
+
+</div>
+
+<div
+id="gameBoard">
+
+</div>
+
+<div class="gameButtons">
+
+<button
+id="hintBtn"
+class="mainBtn">
+
+👁 نمایش سریع
+
+</button>
+
+<button
+class="mainBtn"
+onclick="restartGame()">
+
+🔄 شروع مجدد
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- نتیجه -->
+
+<section
+id="resultScreen"
+class="screen hidden">
+
+<div class="container">
+
+<h2>
+
+🎉 موفق شدید
+
+</h2>
+
+<div class="resultBox">
+
+<p>
+⏱ زمان:
+<span id="resultTime"></span>
+</p>
+
+<p>
+🔄 تلاش:
+<span id="resultAttempts"></span>
+</p>
+
+<p>
+❌ اشتباه:
+<span id="resultWrongs"></span>
+</p>
+
+<p>
+✅ درست:
+<span id="resultCorrects"></span>
+</p>
+
+<p>
+🏆 امتیاز:
+<span id="resultScore"></span>
+</p>
+
+</div>
+
+<button
+class="mainBtn startBtn"
+onclick="goHome()">
+
+🏠 خانه
+
+</button>
+
+</div>
+
+</section>
+
+<!-- رکوردها -->
+
+<section
+id="recordsScreen"
+class="screen hidden">
+
+<button
+class="backBtn"
+onclick="goHome()">
+
+⬅
+
+</button>
+
+<div class="container">
+
+<h2>
+
+🏆 رکوردها
+
+</h2>
+
+<div
+id="recordsContainer">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- تاریخچه -->
+
+<section
+id="historyScreen"
+class="screen hidden">
+
+<button
+class="backBtn"
+onclick="goHome()">
+
+⬅
+
+</button>
+
+<div class="container">
+
+<h2>
+
+📜 تاریخچه بازی‌ها
+
+</h2>
+
+<div
+id="historyContainer">
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+  
+  /////////////////////////////////////////////////
+// متغیرها
+/////////////////////////////////////////////////
+
+let difficulty = "easy";
+let currentTheme = 1;
+let soundEnabled = true;
+
+let cards = [];
+let firstCard = null;
+let secondCard = null;
+
+let attempts = 0;
+let wrongs = 0;
+let corrects = 0;
+
+let timer = 0;
+let timerInterval = null;
+
+let gameStarted = false;
+let boardLocked = false;
+let hintUsed = false;
+
+/////////////////////////////////////////////////
+// ایموجی‌ها
+/////////////////////////////////////////////////
+
+const EMOJIS = [
+
+"🐱","🐶","🐭","🐹",
+"🐰","🦊","🐻","🐼",
+"🐨","🐯","🦁","🐮",
+"🐵","🐸","🐙","🦄",
+"🐝","🦋","🐬","🐢",
+"🐧","🦜","🦩","🐞"
+
+];
+
+/////////////////////////////////////////////////
+// صفحات
+/////////////////////////////////////////////////
+
+const homeScreen =
+document.getElementById("homeScreen");
+
+const settingsScreen =
+document.getElementById("settingsScreen");
+
+const gameScreen =
+document.getElementById("gameScreen");
+
+const resultScreen =
+document.getElementById("resultScreen");
+
+const recordsScreen =
+document.getElementById("recordsScreen");
+
+const historyScreen =
+document.getElementById("historyScreen");
+
+/////////////////////////////////////////////////
+// مخفی کردن صفحات
+/////////////////////////////////////////////////
+
+function hideAllScreens(){
+
+homeScreen.classList.add("hidden");
+settingsScreen.classList.add("hidden");
+gameScreen.classList.add("hidden");
+resultScreen.classList.add("hidden");
+recordsScreen.classList.add("hidden");
+historyScreen.classList.add("hidden");
+
+}
+
+/////////////////////////////////////////////////
+// خانه
+/////////////////////////////////////////////////
+
+function goHome(){
+
+hideAllScreens();
+
+homeScreen.classList.remove(
+"hidden"
+);
+
+clearInterval(
+timerInterval
+);
+
+}
+
+/////////////////////////////////////////////////
+// تنظیمات
+/////////////////////////////////////////////////
+
+function openSettings(){
+
+hideAllScreens();
+
+settingsScreen.classList.remove(
+"hidden"
+);
+
+}
+
+/////////////////////////////////////////////////
+// ذخیره تنظیمات
+/////////////////////////////////////////////////
+
+function saveSettings(){
+
+difficulty =
+document.querySelector(
+'input[name="difficulty"]:checked'
+).value;
+
+soundEnabled =
+document.getElementById(
+"soundToggle"
+).checked;
+
+localStorage.setItem(
+"difficulty",
+difficulty
+);
+
+localStorage.setItem(
+"soundEnabled",
+soundEnabled
+);
+
+localStorage.setItem(
+"theme",
+currentTheme
+);
+
+alert("تنظیمات ذخیره شد");
+
+goHome();
+
+}
+
+/////////////////////////////////////////////////
+// تم‌ها
+/////////////////////////////////////////////////
+
+function changeTheme(theme){
+
+currentTheme = theme;
+
+switch(theme){
+
+case 1:
+document.body.style.background =
+"linear-gradient(135deg,#0f0c29,#302b63,#24243e)";
+break;
+
+case 2:
+document.body.style.background =
+"linear-gradient(135deg,#14532d,#22c55e)";
+break;
+
+case 3:
+document.body.style.background =
+"linear-gradient(135deg,#1e3a8a,#38bdf8)";
+break;
+
+case 4:
+document.body.style.background =
+"linear-gradient(135deg,#7f1d1d,#ef4444)";
+break;
+
+case 5:
+document.body.style.background =
+"linear-gradient(135deg,#000,#1f2937)";
+break;
+
+case 6:
+document.body.style.background =
+"linear-gradient(135deg,#fde68a,#ffffff)";
+break;
+
+}
+
+}
+
+/////////////////////////////////////////////////
+// تعداد جفت‌ها
+/////////////////////////////////////////////////
+
+function getPairCount(){
+
+if(difficulty==="easy")
+return 8;
+
+if(difficulty==="medium")
+return 10;
+
+if(difficulty==="hard")
+return 12;
+
+return 16;
+
+}
+
+/////////////////////////////////////////////////
+// بازی
+/////////////////////////////////////////////////
+
+function openGame(){
+
+hideAllScreens();
+
+gameScreen.classList.remove(
+"hidden"
+);
+
+prepareGame();
+
+}
+
+/////////////////////////////////////////////////
+// آماده سازی
+/////////////////////////////////////////////////
+
+function prepareGame(){
+
+attempts = 0;
+wrongs = 0;
+corrects = 0;
+
+timer = 0;
+
+gameStarted = false;
+
+boardLocked = false;
+
+hintUsed = false;
+
+firstCard = null;
+secondCard = null;
+
+clearInterval(
+timerInterval
+);
+
+document.getElementById(
+"timer"
+).innerText =
+"00:00";
+
+document.getElementById(
+"corrects"
+).innerText = 0;
+
+document.getElementById(
+"wrongs"
+).innerText = 0;
+
+document.getElementById(
+"attempts"
+).innerText = 0;
+
+document.getElementById(
+"countdown"
+).innerText = "";
+
+document.getElementById(
+"readyBtn"
+).style.display =
+"inline-block";
+
+document.getElementById(
+"hintBtn"
+).disabled = false;
+
+createBoard();
+
+}
+
+/////////////////////////////////////////////////
+// ساخت کارت‌ها
+/////////////////////////////////////////////////
+
+function createBoard(){
+
+const board =
+document.getElementById(
+"gameBoard"
+);
+
+board.innerHTML = "";
+
+cards = [];
+
+const pairCount =
+getPairCount();
+
+const selected =
+EMOJIS.slice(
+0,
+pairCount
+);
+
+selected.forEach(
+(emoji,index)=>{
+
+cards.push({
+
+id:index,
+emoji:emoji,
+matched:false,
+flipped:false
+
+});
+
+cards.push({
+
+id:index,
+emoji:emoji,
+matched:false,
+flipped:false
+
+});
+
+});
+
+cards.sort(
+()=>Math.random()-0.5
+);
+
+cards.forEach(
+(card,index)=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+"gameCard";
+
+div.innerHTML =
+"❓";
+
+div.onclick =
+()=>flipCard(index);
+
+board.appendChild(div);
+
+});
+
+}
+/////////////////////////////////////////////////
+// دکمه آماده‌ام
+/////////////////////////////////////////////////
+
+document
+.getElementById("readyBtn")
+.addEventListener(
+"click",
+startCountdown
+);
+
+async function startCountdown(){
+
+const countdown =
+document.getElementById(
+"countdown"
+);
+
+document
+.getElementById(
+"readyBtn"
+)
+.style.display =
+"none";
+
+countdown.innerText = "3";
+await wait(1000);
+
+countdown.innerText = "2";
+await wait(1000);
+
+countdown.innerText = "1";
+await wait(1000);
+
+countdown.innerText = "شروع";
+await wait(800);
+
+countdown.innerText = "";
+
+gameStarted = true;
+
+startTimer();
+
+}
+
+/////////////////////////////////////////////////
+// تایمر
+/////////////////////////////////////////////////
+
+function startTimer(){
+
+timerInterval =
+setInterval(()=>{
+
+timer++;
+
+const m =
+Math.floor(timer/60);
+
+const s =
+timer % 60;
+
+document
+.getElementById("timer")
+.innerText =
+
+String(m)
+.padStart(2,"0")
+
++
+
+":"
+
++
+
+String(s)
+.padStart(2,"0");
+
+},1000);
+
+}
+
+/////////////////////////////////////////////////
+// تاخیر
+/////////////////////////////////////////////////
+
+function wait(ms){
+
+return new Promise(
+resolve=>
+setTimeout(
+resolve,
+ms
+)
+);
+
+}
+
+/////////////////////////////////////////////////
+// رندر کارت‌ها
+/////////////////////////////////////////////////
+
+function renderBoard(){
+
+const elements =
+document.querySelectorAll(
+".gameCard"
+);
+
+cards.forEach(
+(card,index)=>{
+
+const el =
+elements[index];
+
+if(card.matched){
+
+el.innerHTML = "✨";
+el.style.background =
+"#22c55e";
+
+}
+else if(card.flipped){
+
+el.innerHTML =
+card.emoji;
+
+el.style.background =
+"#fbbf24";
+
+}
+else{
+
+el.innerHTML =
+"❓";
+
+el.style.background =
+"#1f2937";
+
+}
+
+});
+
+}
+
+/////////////////////////////////////////////////
+// کلیک کارت
+/////////////////////////////////////////////////
+
+function flipCard(index){
+
+if(!gameStarted)
+return;
+
+if(boardLocked)
+return;
+
+const card =
+cards[index];
+
+if(card.flipped)
+return;
+
+if(card.matched)
+return;
+
+card.flipped = true;
+
+renderBoard();
+
+if(firstCard===null){
+
+firstCard = index;
+
+return;
+
+}
+
+secondCard = index;
+
+attempts++;
+
+document
+.getElementById(
+"attempts"
+)
+.innerText =
+attempts;
+
+boardLocked = true;
+
+setTimeout(
+checkMatch,
+700
+);
+
+}
+
+/////////////////////////////////////////////////
+// بررسی تطابق
+/////////////////////////////////////////////////
+
+function checkMatch(){
+
+const card1 =
+cards[firstCard];
+
+const card2 =
+cards[secondCard];
+
+if(
+card1.emoji ===
+card2.emoji
+){
+
+card1.matched = true;
+card2.matched = true;
+
+card1.flipped = false;
+card2.flipped = false;
+
+corrects++;
+
+document
+.getElementById(
+"corrects"
+)
+.innerText =
+corrects;
+
+playSound(700);
+
+}
+else{
+
+card1.flipped = false;
+card2.flipped = false;
+
+wrongs++;
+
+document
+.getElementById(
+"wrongs"
+)
+.innerText =
+wrongs;
+
+playSound(250);
+
+}
+
+firstCard = null;
+secondCard = null;
+
+boardLocked = false;
+
+renderBoard();
+
+checkWin();
+
+}
+
+/////////////////////////////////////////////////
+// صدا
+/////////////////////////////////////////////////
+
+function playSound(freq){
+
+if(!soundEnabled)
+return;
+
+const ctx =
+new(
+window.AudioContext ||
+window.webkitAudioContext
+)();
+
+const osc =
+ctx.createOscillator();
+
+const gain =
+ctx.createGain();
+
+osc.frequency.value =
+freq;
+
+osc.connect(gain);
+
+gain.connect(
+ctx.destination
+);
+
+osc.start();
+
+setTimeout(()=>{
+
+osc.stop();
+
+},120);
+
+}
+
+/////////////////////////////////////////////////
+// نمایش سریع
+/////////////////////////////////////////////////
+
+document
+.getElementById(
+"hintBtn"
+)
+.addEventListener(
+"click",
+showHint
+);
+
+async function showHint(){
+
+if(hintUsed)
+return;
+
+hintUsed = true;
+
+const elements =
+document.querySelectorAll(
+".gameCard"
+);
+
+cards.forEach(
+(card,index)=>{
+
+if(!card.matched){
+
+elements[index]
+.innerHTML =
+card.emoji;
+
+}
+
+});
+
+await wait(1500);
+
+cards.forEach(
+(card,index)=>{
+
+if(
+!card.matched &&
+!card.flipped
+){
+
+elements[index]
+.innerHTML =
+"❓";
+
+}
+
+});
+
+document
+.getElementById(
+"hintBtn"
+)
+.disabled = true;
+
+}
+
+/////////////////////////////////////////////////
+// بررسی برد
+/////////////////////////////////////////////////
+
+function checkWin(){
+
+const won =
+cards.every(
+card =>
+card.matched
+);
+
+if(!won)
+return;
+
+clearInterval(
+timerInterval
+);
+
+gameStarted = false;
+
+showResult();
+
+}
+
+/////////////////////////////////////////////////
+// امتیاز
+/////////////////////////////////////////////////
+
+function calculateScore(){
+
+let score =
+
+corrects -
+
+(wrongs / 2);
+
+if(timer < 15){
+
+score += 8;
+
+}
+else if(timer < 18){
+
+score += 6;
+
+}
+else if(timer < 20){
+
+score += 5;
+
+}
+else if(timer < 25){
+
+score += 4;
+
+}
+else if(timer < 30){
+
+score += 3;
+
+}
+
+return Math.floor(
+score
+);
+
+}
+
+/////////////////////////////////////////////////
+// نتیجه
+/////////////////////////////////////////////////
+
+function showResult(){
+
+hideAllScreens();
+
+resultScreen.classList.remove(
+"hidden"
+);
+
+const score =
+calculateScore();
+
+document
+.getElementById(
+"resultTime"
+)
+.innerText =
+timer + " ثانیه";
+
+document
+.getElementById(
+"resultAttempts"
+)
+.innerText =
+attempts;
+
+document
+.getElementById(
+"resultWrongs"
+)
+.innerText =
+wrongs;
+
+document
+.getElementById(
+"resultCorrects"
+)
+.innerText =
+corrects;
+
+document
+.getElementById(
+"resultScore"
+)
+.innerText =
+score;
+
+saveRecord(score);
+
+saveHistory(score);
+
+}
+
+/////////////////////////////////////////////////
+// رکوردها
+/////////////////////////////////////////////////
+
+function saveRecord(score){
+
+const bestScore =
+Number(
+localStorage.getItem(
+"bestScore"
+) || 0
+);
+
+if(score > bestScore){
+
+localStorage.setItem(
+"bestScore",
+score
+);
+
+}
+
+}
+
+function openRecords(){
+
+hideAllScreens();
+
+recordsScreen.classList.remove(
+"hidden"
+);
+
+document
+.getElementById(
+"recordsContainer"
+)
+.innerHTML =
+
+`
+<div class="recordCard">
+🏆 بهترین امتیاز:
+<b>
+${localStorage.getItem("bestScore") || 0}
+</b>
+</div>
+`;
+
+}
+
+/////////////////////////////////////////////////
+// تاریخچه
+/////////////////////////////////////////////////
+
+function saveHistory(score){
+
+let history =
+
+JSON.parse(
+
+localStorage.getItem(
+"gameHistory"
+)
+
+||
+
+"[]"
+
+);
+
+history.unshift({
+
+date:
+new Date()
+.toLocaleString("fa-IR"),
+
+difficulty:
+difficulty,
+
+score:
+score,
+
+time:
+timer
+
+});
+
+if(history.length > 20){
+
+history =
+history.slice(0,20);
+
+}
+
+localStorage.setItem(
+
+"gameHistory",
+
+JSON.stringify(history)
+
+);
+
+}
+
+function openHistory(){
+
+hideAllScreens();
+
+historyScreen.classList.remove(
+"hidden"
+);
+
+const container =
+document.getElementById(
+"historyContainer"
+);
+
+let history =
+
+JSON.parse(
+
+localStorage.getItem(
+"gameHistory"
+)
+
+||
+
+"[]"
+
+);
+
+if(history.length===0){
+
+container.innerHTML =
+
+`
+<div class="recordCard">
+هنوز بازی ثبت نشده است
+</div>
+`;
+
+return;
+
+}
+
+container.innerHTML = "";
+
+history.forEach(item=>{
+
+container.innerHTML +=
+
+`
+<div class="recordCard">
+
+📅 ${item.date}
+
+<br><br>
+
+🎮 ${item.difficulty}
+
+<br><br>
+
+🏆 ${item.score}
+
+<br><br>
+
+⏱ ${item.time} ثانیه
+
+</div>
+`;
+
+});
+
+}
+
+/////////////////////////////////////////////////
+// شروع مجدد
+/////////////////////////////////////////////////
+
+function restartGame(){
+
+prepareGame();
+
+}
+
+/////////////////////////////////////////////////
+// بارگذاری تنظیمات
+/////////////////////////////////////////////////
+
+window.onload = ()=>{
+
+const savedDifficulty =
+
+localStorage.getItem(
+"difficulty"
+);
+
+if(savedDifficulty){
+
+difficulty =
+savedDifficulty;
+
+const radio =
+
+document.querySelector(
+
+`input[value="${savedDifficulty}"]`
+
+);
+
+if(radio){
+
+radio.checked = true;
+
+}
+
+}
+
+const savedTheme =
+
+localStorage.getItem(
+"theme"
+);
+
+if(savedTheme){
+
+changeTheme(
+Number(savedTheme)
+);
+
+}
+
+const savedSound =
+
+localStorage.getItem(
+"soundEnabled"
+);
+
+if(savedSound!==null){
+
+soundEnabled =
+savedSound==="true";
+
+document
+.getElementById(
+"soundToggle"
+)
+.checked =
+soundEnabled;
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
